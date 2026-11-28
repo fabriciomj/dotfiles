@@ -1,3 +1,4 @@
+{{- if eq .chezmoi.os "linux" -}}
 #!/bin/bash
 NO_FORMAT="\033[0m"
 C_GREEN="\033[38;5;2m"
@@ -46,6 +47,12 @@ if [ -d "$HOME/.sdkman" ]; then
   sdk selfupdate
 fi
 
+if [ -d "$HOME/.local/share/mise" ]; then
+  echo -e "${F_BOLD}${C_TEAL}\n\nUpdating mise:${NO_FORMAT}"
+  mise self-update
+  mise upgrade
+fi
+
 if [ -d "$HOME/.ghcup" ]; then
   echo -e "${F_BOLD}${C_TEAL}\n\nUpdating GHCup:${NO_FORMAT}"
   ghcup upgrade
@@ -62,3 +69,4 @@ if [ -e "$HOME/.config/fish/functions/fisher.fish" ]; then
 fi
 
 echo -e "${F_BOLD}${C_GREEN}\nDone!${NO_FORMAT}"
+{{- end }}

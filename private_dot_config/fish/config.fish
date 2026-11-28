@@ -1,3 +1,4 @@
+{{- if eq .chezmoi.os "linux" -}}
 abbr -a -- dea deactivate
 abbr -a -- pya 'source .venv/bin/activate.fish'
 abbr -a -- cat bat
@@ -32,3 +33,5 @@ function starship_transient_prompt_func
 end
 starship init fish | source
 enable_transience
+~/.local/bin/mise activate fish | source
+{{- end }}
