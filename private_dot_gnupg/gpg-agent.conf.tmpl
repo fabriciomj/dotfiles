@@ -1,0 +1,5 @@
+default-cache-ttl 7200
+max-cache-ttl 86400
+{{- if and (eq .chezmoi.os "linux") (contains "microsoft" (lower .chezmoi.kernel.osrelease)) }}
+pinentry-program {{ .chezmoi.homeDir }}/.gnupg/pinentry-win.sh
+{{- end }}
