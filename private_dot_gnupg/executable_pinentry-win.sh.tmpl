@@ -1,0 +1,4 @@
+{{- if and (eq .chezmoi.os "linux") (contains "microsoft" (lower .chezmoi.kernel.osrelease)) -}}
+#!/bin/sh
+exec "/mnt/c/Program Files/Gpg4win/bin/pinentry.exe" "$@"
+{{- end }}
