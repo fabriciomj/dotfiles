@@ -20,4 +20,8 @@
 {{ if eq .chezmoi.os "windows" }}
 [core]
 	sshCommand = "C:/Windows/System32/OpenSSH/ssh.exe"
+[gpg]
+	program = "C:/Program Files/Gpg4win/../GnuPG/bin/gpg.exe"
 {{end}}
+[core]
+	editor = micro
